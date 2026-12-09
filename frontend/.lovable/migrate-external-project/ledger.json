@@ -1,0 +1,16 @@
+[
+ {"capability":"code","source":"PanelPay TanStack Start web app + separate Node REST API (backend/)","outcome":"migrate: screens kept, REST handlers became server functions and /api/public/v1 routes","status":"in_progress","next_action":"Verify build, tests and pages"},
+ {"capability":"schema","source":"backend/src/schema.sql (Neon PostgreSQL, never provisioned)","outcome":"migrate to Lovable Cloud; users/sessions/email_otps replaced by Cloud sign-in","status":"verified","next_action":""},
+ {"capability":"records","source":"none attached; source database was never connected","outcome":"migrate if the user has any","status":"pending","next_action":"User sends CSV/JSON exports if old data exists, or skips"},
+ {"capability":"auth identities","source":"app-owned accounts with Brevo OTP codes","outcome":"replace with Lovable Cloud email + password; confirmation and reset by emailed link","status":"in_progress","next_action":"Verify sign-up with a real inbox"},
+ {"capability":"authorization","source":"owner checks derived from the session token","outcome":"requireSupabaseAuth on every server function; payment tables closed to browsers","status":"in_progress","next_action":"Verify"},
+ {"capability":"uploaded file bytes","source":"none","outcome":"n/a","status":"verified","next_action":""},
+ {"capability":"external providers","source":"Gmail IMAP (imapflow), Brevo email","outcome":"Gmail IMAP kept with a built-in client; Brevo dropped (Cloud sends account emails)","status":"pending","next_action":"Live Gmail check needs the user's real Gmail app password"},
+ {"capability":"public endpoints","source":"/api/v1/orders, /api/v1/orders/:id, /api/v1/orders/verify, /api/v1/pay/:id, /health","outcome":"moved to /api/public/v1/orders…, /api/public/health; pay page data via server function","status":"in_progress","next_action":"Verify with an API key"},
+ {"capability":"callbacks","source":"none","outcome":"n/a","status":"verified","next_action":""},
+ {"capability":"webhooks","source":"outgoing payment.captured, HMAC signed, retries 1/5/30/120 min","outcome":"preserve","status":"in_progress","next_action":"Verify a test delivery"},
+ {"capability":"schedules","source":"in-process worker every 60s + IMAP IDLE watcher","outcome":"one-minute schedule calling /api/public/jobs/verify-payments, plus a check on every status poll; IDLE watcher dropped","status":"in_progress","next_action":"Create the schedule"},
+ {"capability":"secrets","source":"DATABASE_URL, BREVO_*, PANELPAY_ALLOWED_ORIGINS, PANELPAY_APP_URL, PANELPAY_ENCRYPTION_KEY","outcome":"only PANELPAY_ENCRYPTION_KEY needed; generated","status":"verified","next_action":""},
+ {"capability":"cutover","source":"Railway + Vercel deploy files","outcome":"dropped; the app is published from Lovable","status":"pending","next_action":"User publishes"},
+ {"capability":"verification","source":"vitest suites","outcome":"frontend tests kept; payment-matching and email-parsing tests ported","status":"in_progress","next_action":"Run tests and browser checks"}
+]

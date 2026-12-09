@@ -1,0 +1,27 @@
+{
+  "name": "panelpay-server",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node20 --format=esm --packages=external --outfile=dist/index.mjs",
+    "start": "node dist/index.mjs",
+    "dev": "node --watch --experimental-strip-types src/index.ts",
+    "migrate": "node scripts/migrate.mjs",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "postgres": "^4.2.0",
+    "qrcode": "^1.5.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.16.5",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.8.3",
+    "vitest": "^4.1.12"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
