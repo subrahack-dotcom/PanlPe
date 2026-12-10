@@ -6,7 +6,7 @@ import { useQueryClient, useQuery } from '@tanstack/react-query';
 import { signOut as endSession } from '@/lib/auth-client';
 import { useAccount } from './auth-state';
 import { profileOptions } from '@/lib/profile-query';
-import { LayoutDashboard, ArrowDownLeft, KeyRound, Send, Plug, Wallet, BookOpen, Menu, X, ChevronRight, Copy, Check } from 'lucide-react';
+import { LayoutDashboard, ArrowDownLeft, KeyRound, Send, Plug, Wallet, BookOpen, Menu, X, ChevronRight, Copy, Check, LogOut, UserRound } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Brand } from './brand';
 import { rupees, when } from '@/lib/payments-api';
@@ -16,6 +16,7 @@ const navigation = [
 ];
 export function PanelShell({ title, description, children, actions }) {
  const [open,setOpen]=useState(false);
+ useEffect(()=>{ if(!open)return; const old=document.body.style.overflow; document.body.style.overflow='hidden'; const onKey=e=>{if(e.key==='Escape')setOpen(false);}; window.addEventListener('keydown',onKey); return ()=>{document.body.style.overflow=old;window.removeEventListener('keydown',onKey);}; },[open]);
  const router=useRouter();
  useEffect(()=>{warmNavigationScreens(router,navigation.flatMap(([,items])=>items.map(([, ,to])=>to)));},[router]);
  const {user}=useAccount();const navigate=useNavigate();const queryClient=useQueryClient();
@@ -23,7 +24,7 @@ export function PanelShell({ title, description, children, actions }) {
  const [signingOut,setSigningOut]=useState(false);
  async function signOut(){setSigningOut(true);await queryClient.cancelQueries();queryClient.clear();await endSession();await navigate({to:"/auth",replace:true});}
 
- return <div className="fam-shell"><header className="fam-header"><Link to={user?"/dashboard":"/auth"} aria-label="PanelPay dashboard"><Brand/></Link><div className="fam-header-actions"><span className="fam-provider">FamPay</span>{user?<Button variant="ghost" className="account-signout" onClick={signOut} disabled={signingOut}>{signingOut?"Signing out…":"Sign out"}</Button>:<Button variant="ghost" className="account-signout" asChild><Link to="/auth">Sign in</Link></Button>}<Button variant="ghost" size="icon" aria-label={open?'Close menu':'Open menu'} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</Button></div></header>{open&&<div className="fam-scrim" onClick={()=>setOpen(false)} aria-hidden="true"/>}<aside className={`fam-sidebar ${open?'is-open':''}`} aria-label="Main navigation"><div className="fam-menu-brand"><Brand/><Button variant="ghost" size="icon" aria-label="Close navigation" onClick={()=>setOpen(false)}><X/></Button></div>{navigation.map(([heading,items])=><div key={heading}><p className="nav-label">{heading}</p>{items.map(([Icon,label,to])=><Button asChild variant="ghost" className={`nav-item ${title===label?'active':''}`} key={to}><Link to={to} preload={false} onClick={()=>flushSync(()=>setOpen(false))}><Icon/>{label}</Link></Button>)}</div>)}<div className="fam-sidebar-account"><p>{profile?.full_name||user?.full_name||'Your account'}</p><MerchantId/><Button variant="ghost" className="sidebar-signout" onClick={signOut} disabled={signingOut}>Sign out</Button></div></aside><main className="fam-main"><div className="fam-page-heading"><div><h1>{title==='Dashboard'?`Good evening, ${profile?.full_name || user?.full_name || 'there'} 👋`:title}</h1><p>{description}</p></div>{actions}</div>{children}</main></div>;
+ return <div className="fam-shell"><header className="fam-header"><Link to={user?"/dashboard":"/auth"} aria-label="PanelPay dashboard"><Brand/></Link><div className="fam-header-actions"><Button variant="ghost" size="icon" aria-label={open?'Close menu':'Open menu'} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</Button></div></header>{open&&<div className="fam-scrim" onClick={()=>setOpen(false)} aria-hidden="true"/>}<aside className={`fam-sidebar ${open?'is-open':''}`} aria-label="Main navigation"><div className="fam-menu-brand"><Brand/><Button variant="ghost" size="icon" aria-label="Close navigation" onClick={()=>setOpen(false)}><X/></Button></div>{navigation.map(([heading,items])=><div key={heading}><p className="nav-label">{heading}</p>{items.map(([Icon,label,to])=><Button asChild variant="ghost" className={`nav-item ${title===label?'active':''}`} key={to}><Link to={to} preload={false} onClick={()=>flushSync(()=>setOpen(false))}><Icon/>{label}</Link></Button>)}</div>)}<div className="fam-sidebar-account"><p><UserRound size={17}/>{profile?.full_name||user?.full_name||'Your account'}</p><MerchantId/><Button variant="ghost" className="sidebar-signout" onClick={signOut} disabled={signingOut}><LogOut size={17}/>{signingOut?'Signing out…':'Sign out'}</Button></div></aside><main className="fam-main"><div className="fam-page-heading"><div><h1>{title==='Dashboard'?`Good evening, ${profile?.full_name || user?.full_name || 'there'} 👋`:title}</h1><p>{description}</p></div>{actions}</div>{children}</main></div>;
 }
 export function MerchantId() {
  const {user}=useAccount();const {data:profile,isPending,isError}=useQuery({...profileOptions(),enabled:Boolean(user)});

@@ -99,3 +99,35 @@ a { text-decoration: none; } button, input, select { font: inherit; } button, a,
 
 .fam-accounts { padding:8px 20px 14px; }.fam-account-row { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; padding:16px 0; border-bottom:1px solid var(--border); }.fam-account-row:last-child { border-bottom:0; }.fam-account-row strong { font-size:13px; }.fam-account-actions { display:flex; gap:8px; }
 .fam-status { display:inline-flex; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:600; background:var(--muted); color:var(--muted-foreground); }.fam-status.paid { background:var(--success-soft); color:var(--success); }.fam-status.pending { background:var(--warning-soft); color:var(--warning); }.fam-status.failed { background:var(--danger-soft); color:var(--destructive); }.fam-status.late_payment, .fam-status.retrying { background:var(--warning-soft); color:var(--warning); }.fam-status.success { background:var(--success-soft); color:var(--success); }
+
+
+/* PanelPay 1–10 refinement: premium shell, drawer, responsive documentation and forms. */
+.fam-header { position:sticky; top:0; z-index:45; background:var(--background); border-bottom:1px solid var(--border); }
+.fam-header-actions { display:flex; align-items:center; gap:10px; }
+.fam-header-actions>.account-signout { display:none!important; }
+.fam-sidebar { z-index:50; box-shadow:0 18px 50px rgba(10,25,60,.10); }
+.fam-scrim { z-index:48; backdrop-filter:blur(2px); }
+.fam-sidebar-account>p { display:flex; align-items:center; gap:9px; }
+.sidebar-signout { display:flex!important; align-items:center; gap:10px; width:100%; justify-content:flex-start; }
+.fam-page-heading { gap:18px; }
+.fam-page-heading h1 { letter-spacing:-.035em; }
+.panel { border-radius:14px!important; box-shadow:0 5px 22px rgba(15,35,75,.045); }
+.fam-info,.fam-key-value,.fam-traffic-stats>div { border-radius:10px; }
+.fam-key-value { min-height:56px; display:flex; align-items:center; overflow-wrap:anywhere; word-break:break-word; }
+.fam-key-actions { flex-wrap:wrap; }
+.fam-account-row { min-width:0; }
+.fam-account-actions { flex-wrap:wrap; }
+.table-scroll { max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.table-scroll table { min-width:760px; }
+.auth-page { min-height:100svh; }
+.auth-story { background:radial-gradient(ellipse at 20% 10%,rgba(64,132,255,.25),transparent 45%),linear-gradient(145deg,#071b42,#0c3474 65%,#1455a6); }
+.auth-form-wrap { min-width:0; }
+.auth-form { width:min(100%,440px); }
+.public-page { overflow:hidden; }
+.public-nav { position:sticky; top:0; z-index:20; backdrop-filter:blur(14px); }
+/* Long documentation/code blocks must wrap on narrow devices. */
+.fam-main, .fam-main * { min-width:0; }
+.fam-main pre,.fam-main code,.fam-instructions,.fam-info { overflow-wrap:anywhere; word-break:break-word; }
+@media(max-width:850px) { .fam-sidebar { position:fixed; height:100dvh; overflow-y:auto; overscroll-behavior:contain; } .fam-main { width:100%; } }
+@media(max-width:600px) { .fam-header { position:sticky; } .fam-sidebar { width:min(88vw,320px); } .fam-main { padding-left:14px; padding-right:14px; } .fam-key-actions>button { flex:1 1 auto; } .fam-traffic-stats { grid-template-columns:repeat(3,minmax(0,1fr)); } .fam-traffic-stats strong { font-size:clamp(14px,4vw,20px); } .fam-account-row { align-items:flex-start; } .fam-account-actions { width:100%; } .fam-account-actions button { flex:1; } .profile-address-grid { grid-template-columns:1fr; } .profile-address-wide { grid-column:auto; } .auth-form-wrap { padding:28px 18px; } .auth-form h2 { font-size:26px; } .welcome-hero { padding-left:20px!important; padding-right:20px!important; } .payment-network { flex-wrap:wrap; } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }

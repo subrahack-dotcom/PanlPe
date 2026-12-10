@@ -1,4 +1,5 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, redirect } from '@tanstack/react-router';
+import { currentUser } from '@/lib/auth-client';
 import { Welcome } from '@/components/panelpay/welcome';
 export const Route = createFileRoute('/welcome')({
  head: () => ({ meta: [
@@ -9,5 +10,6 @@ export const Route = createFileRoute('/welcome')({
   { property: 'og:type', content: 'website' },
   { name: 'twitter:card', content: 'summary_large_image' },
  ] }),
+ beforeLoad:async()=>{if(await currentUser())throw redirect({to:'/dashboard',replace:true});},
  component: Welcome,
 });
