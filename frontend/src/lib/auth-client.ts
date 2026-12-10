@@ -1,5 +1,5 @@
 // Browser-side account session: calls the sign-in endpoints of the PanelPay API and tells the app when the signed-in user changed.
-import { apiCall, type Result } from "./api";
+import { apiCall, getToken, type Result } from "./api";
 
 export type AccountUser = { id: string; email: string; full_name: string };
 export class AuthError extends Error {
@@ -25,7 +25,9 @@ export function onAuthChange(listener: Listener): () => void {
   listeners.add(listener);
   return () => { listeners.delete(listener); };
 }
-const announce = (user: AccountUser | null) => { for (const listener of listeners) listener(user ? "SIGNED_IN" : "SIGNED_OUT", user); };
+// Remembers the confirmed user for this browser session token, so page changes skip a server round trip.
+let known: { token: string | null; user: AccountUser } | null = null;
+const announce = (user: AccountUser | null) => { known = user ? { token: getToken(), user } : null; for (const listener of listeners) listener(user ? "SIGNED_IN" : "SIGNED_OUT", user); };
 
 export async function register(input: { email: string; password: string; full_name: string; phone_number: string }): Promise<void> {
   await unwrap(apiCall("/api/auth/register", input));
@@ -57,5 +59,10 @@ export async function signOut(): Promise<void> {
 }
 /** The signed-in user, confirmed with the server; null when signed out. */
 export async function currentUser(): Promise<AccountUser | null> {
-  try { return await unwrap(apiCall<AccountUser | null>("/api/auth/me")); } catch { return null; }
+  if (known && known.token === getToken()) return known.user;
+  try {
+    const user = await unwrap(apiCall<AccountUser | null>("/api/auth/me"));
+    known = user ? { token: getToken(), user } : null;
+    return user;
+  } catch { known = null; return null; }
 }

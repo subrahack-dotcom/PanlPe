@@ -20,19 +20,16 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
 // Start installs this automatically when src/start.ts is absent; defining the
 // file opts out, so re-add it explicitly to keep server functions protected
 // from cross-site requests.
-// Browsers that send no Sec-Fetch-Site are checked by Origin: the request's own origin, or one listed in
-// PANELPAY_ALLOWED_ORIGINS (the Vercel address, when the screens are served there and forwarded to this backend).
 const csrfMiddleware = createCsrfMiddleware({
   filter: (ctx) => ctx.handlerType === "serverFn",
-  origin: (origin, ctx) =>
-    origin === new URL(ctx.request.url).origin ||
-    (process.env["PANELPAY_ALLOWED_ORIGINS"] ?? "").split(",").map((o) => o.trim().replace(/\/+$/, "")).filter(Boolean).includes(origin),
 });
 
 // requestMiddleware runs on every request; functionMiddleware only on server functions, where
 // client sendContext is unvalidated input. Append to these arrays, never replace them.
-// Sign-in is the session cookie read by requireSession (src/lib/session-middleware.ts); no bearer token is attached.
+// Enabling Lovable Cloud adds functionMiddleware: [attachSupabaseAuth], the bearer token that
+// requireSupabaseAuth server functions need. Add it by hand only if Lovable Cloud or a
+// user-managed Supabase project is connected, no middleware here sets Authorization, and the
+// project did not intentionally replace it.
 export const startInstance = createStart(() => ({
-  functionMiddleware: [],
   requestMiddleware: [errorMiddleware, csrfMiddleware],
 }));

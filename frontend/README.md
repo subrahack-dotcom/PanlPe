@@ -1,28 +1,12 @@
-# UPI Payment Gateway
+# Project Revival
 
-Dekho ye mera project hai jo famgateway.in se inspired hai mere project sirf fampay ka gateway jaisa kaam karega like koi user aake registration login krega ,usko apna fampay connect Krna padega by using below details 
-
-1.FamPay-linked Gmail Address
-
-2.FamPay UPI ID
-
-3.Google App Password
-
-A. Two step verification kar le 
-
-B.https://mail.google.com/mail/u/0/#settings/fwdandpop
-
-C.https://myaccount.google.com/apppasswords
-
-
-
-Uske baad api generate karega and webhook ,then apna khud ka bot ya website pe jaake api ke through jab qrcode generate hoga and pay krega tho payment successfully hone pe instant automatically payment verification.
+/skill:migrate-external-project Source: code archive. Migrate the attached project into Lovable.
 
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/44d6ae1f-604c-444c-8982-b0fe648efc7b).
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/09fe72ea-67cb-4aa9-86a2-3cecb5d6beea).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
 - **Stay in sync**: every change made in Lovable is committed straight to this repository.
