@@ -18,7 +18,7 @@ const steps = [
 export function Welcome() {
  const {user}=useAccount();
  return <main className="lp">
-  <header className="lp-nav"><Link to="/welcome"><Brand surface="dark"/></Link><nav className="lp-links"><a href="#features">Features</a><a href="#how">How it works</a><Link to="/documentation">Docs</Link></nav><div className="lp-nav-actions"><Button variant="ghost" asChild><Link to={user?"/dashboard":"/login"}>{user?"Dashboard":"Sign in"}</Link></Button><Button asChild className="lp-btn"><Link to="/register">Get started<ArrowRight/></Link></Button></div></header>
+  <header className="lp-nav"><Link to="/welcome"><Brand surface="dark"/></Link><nav className="lp-links"><a href="#features">Features</a><a href="#how">How it works</a><Link to="/documentation">Docs</Link></nav><div className="lp-nav-actions"><Button variant="ghost" asChild className="lp-btn-signin"><Link to={user?"/dashboard":"/login"}>{user?"Dashboard":"Sign in"}</Link></Button><Button asChild className="lp-btn"><Link to="/register">Get started<ArrowRight/></Link></Button></div></header>
 
   <section className="lp-hero">
    <div className="lp-blob lp-blob-a" aria-hidden="true"/><div className="lp-blob lp-blob-b" aria-hidden="true"/>
@@ -54,6 +54,6 @@ export function Welcome() {
 
   <section className="lp-cta"><h2>Ready to accept FamPay payments?</h2><p>Create your workspace and connect your first UPI account.</p><Button size="lg" asChild className="lp-btn lp-btn-white"><Link to="/register">Get started<ArrowRight/></Link></Button></section>
 
-  <footer className="lp-footer"><Brand/><span>© 2026 PanelPay</span><Link to="/documentation">Documentation</Link></footer>
+  <footer className="lp-footer"><Brand lockup /><span>© 2026 PanelPay</span><Link to="/documentation">Documentation</Link></footer>
  </main>;
 }

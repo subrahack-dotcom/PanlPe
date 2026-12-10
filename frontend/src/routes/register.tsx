@@ -10,6 +10,7 @@ export const Route = createFileRoute('/register')({
   { property: 'og:type', content: 'website' },
   { name: 'twitter:card', content: 'summary_large_image' },
  ] }),
+ ssr: false,
  beforeLoad:async()=>{if(await currentUser())throw redirect({to:'/dashboard',replace:true});},
  component: () => <AuthPreview mode="register" />,
 });

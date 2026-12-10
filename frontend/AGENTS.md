@@ -33,3 +33,5 @@ use the editor.
 - Backend is the owner's external server (VITE_PANELPAY_API_URL); this project holds only the frontend. Why: user deploys their own server and asked for UI-only changes.
 - Visual tweaks go in the "UI polish layer" at the end of src/styles.css. Why: keeps original styles intact and changes easy to review.
 - The signed-in user is cached per session token in auth-client.ts so page changes skip /api/auth/me. Why: avoid a server round trip per click.
+- Media (logos, icons, favicons, images) stays as real files in src/assets or public with direct imports; never .asset.json/CDN pointers. Why: owner pushes to their own Git repo and needs every file there.
+- Guest-only routes (/, /welcome, /login, /register, /auth, password pages) use ssr:false + beforeLoad redirect. Why: the session token lives in localStorage, so the server cannot tell a signed-in user and would render the page.

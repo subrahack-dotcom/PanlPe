@@ -10,6 +10,7 @@ export const Route = createFileRoute('/reset-password')({
   { property: 'og:type', content: 'website' },
   { name: 'twitter:card', content: 'summary_large_image' },
  ] }),
+ ssr: false,
  beforeLoad:async()=>{if(await currentUser())throw redirect({to:'/dashboard',replace:true});},
  component: () => <AuthPreview mode="reset" />,
 });
